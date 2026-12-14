@@ -277,8 +277,11 @@ Galfit<T>::Galfit(Cube<T> *c) {
         tr.printfinal(fileo,c->Head());
         //tr.printfinal(std::cout,c->Head());
 
-        // Updating initial rings
-        for (int i=1; i<inR->nr; i++) {
+        // Updating initial rings. The 2D model of setfromCube has one ring
+        // less than inR (no outer edge for the outermost ring): the outermost
+        // ring keeps its initial values (reading beyond the arrays of the
+        // 2D model gave undefined values, e.g. a meaningless position angle).
+        for (int i=1; i<inR->nr && i<tr.getNradii(); i++) {
             if (!isNaN(tr.getPosaf(i)) && tr.getVrotf(i)>0) inR->phi[i] = tr.getPosaf(i);
             if (!isNaN(tr.getVrotf(i)) && tr.getVrotf(i)>0) inR->vrot[i] = tr.getVrotf(i);
         }
